@@ -33,6 +33,7 @@ public class SettingsForm : Form
         show.CheckedChanged += (_, _) => _token.UseSystemPasswordChar = !show.Checked;
         var save = new Button { Text = "Save", DialogResult = DialogResult.OK, AutoSize = true };
         var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, AutoSize = true };
+        cancel.Click += (_, _) => Close();
         var test = new Button { Text = "Test connection", AutoSize = true };
         var result = new Label { AutoSize = false, Width = 440, Height = 36, Margin = new Padding(3, 6, 3, 6) };
         test.Click += async (_, _) =>
