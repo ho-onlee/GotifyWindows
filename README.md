@@ -15,6 +15,8 @@ Tray menu (right-click the icon): connection status, Settings..., Send test popu
 
 ## Build
 
+Close the running GotifyWindows app before publishing to `dist`, because Windows locks the executable while it is running.
+
 ```
 dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
 ```
