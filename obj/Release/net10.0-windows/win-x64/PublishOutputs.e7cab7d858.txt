@@ -1,0 +1,2 @@
+E:\Nextcloud\Projects\GotifyWindows\dist\GotifyWindows.pdb
+E:\Nextcloud\Projects\GotifyWindows\dist\GotifyWindows.exe

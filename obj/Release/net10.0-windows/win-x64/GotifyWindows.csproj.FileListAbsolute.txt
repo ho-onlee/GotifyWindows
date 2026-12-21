@@ -1,0 +1,14 @@
+E:\Nextcloud\Projects\GotifyWindows\bin\Release\net10.0-windows\win-x64\GotifyWindows.exe
+E:\Nextcloud\Projects\GotifyWindows\bin\Release\net10.0-windows\win-x64\GotifyWindows.deps.json
+E:\Nextcloud\Projects\GotifyWindows\bin\Release\net10.0-windows\win-x64\GotifyWindows.runtimeconfig.json
+E:\Nextcloud\Projects\GotifyWindows\bin\Release\net10.0-windows\win-x64\GotifyWindows.dll
+E:\Nextcloud\Projects\GotifyWindows\bin\Release\net10.0-windows\win-x64\GotifyWindows.pdb
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.GeneratedMSBuildEditorConfig.editorconfig
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.AssemblyInfoInputs.cache
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.AssemblyInfo.cs
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.csproj.CoreCompileInputs.cache
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.dll
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\refint\GotifyWindows.dll
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.pdb
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\GotifyWindows.genruntimeconfig.cache
+E:\Nextcloud\Projects\GotifyWindows\obj\Release\net10.0-windows\win-x64\ref\GotifyWindows.dll
