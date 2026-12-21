@@ -8,7 +8,9 @@ public class ToastForm : Form
     static readonly List<ToastForm> Active = new();
     readonly System.Windows.Forms.Timer _anim = new() { Interval = 15 };
     readonly System.Windows.Forms.Timer _life = new();
+    readonly Action? _onSeen;
     int _targetY;
+    int? _mouseDownX;
     bool _closing;
 
     protected override bool ShowWithoutActivation => true;
@@ -22,8 +24,9 @@ public class ToastForm : Form
         }
     }
 
-    public ToastForm(GotifyMessage msg, int seconds)
+    public ToastForm(GotifyMessage msg, int seconds, Action? onSeen = null)
     {
+        _onSeen = onSeen;
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.Manual;
         ShowInTaskbar = false;
@@ -49,8 +52,8 @@ public class ToastForm : Form
             Font = new Font("Segoe UI", 9f), Left = 16, Top = 50, Width = 310, Height = 40
         };
         Controls.AddRange(new Control[] { accent, app, title, body });
-        foreach (Control c in Controls) c.Click += (_, _) => Dismiss();
-        Click += (_, _) => Dismiss();
+        foreach (Control c in Controls) AttachInteraction(c);
+        AttachInteraction(this);
 
         var wa = Screen.PrimaryScreen!.WorkingArea;
         int stackY = wa.Bottom - 12;
@@ -72,10 +75,24 @@ public class ToastForm : Form
         FormClosed += (_, _) => { Active.Remove(this); Reflow(); };
     }
 
-    void Dismiss()
+    void AttachInteraction(Control control)
     {
+        control.MouseDown += (_, e) => _mouseDownX = control.PointToScreen(e.Location).X;
+        control.MouseUp += (_, e) =>
+        {
+            if (_mouseDownX is int startX && Math.Abs(control.PointToScreen(e.Location).X - startX) >= 50)
+                Dismiss(true);
+            _mouseDownX = null;
+        };
+        control.Click += (_, _) => Dismiss(true);
+    }
+
+    void Dismiss(bool seen = false)
+    {
+        if (_closing) return;
         _life.Stop();
         _closing = true;
+        if (seen) _onSeen?.Invoke();
         _anim.Start();
     }
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GotifyWindows")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a1fd7d109f358ce77654aa98d403889cf2be4726")]
 [assembly: System.Reflection.AssemblyProductAttribute("GotifyWindows")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GotifyWindows")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

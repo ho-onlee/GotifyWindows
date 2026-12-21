@@ -8,6 +8,7 @@ public class AppSettings
     public string ServerUrl { get; set; } = "";
     public string ClientToken { get; set; } = "";
     public int PopupSeconds { get; set; } = 6;
+    public int RecentCount { get; set; } = 5;
     public int MinPriority { get; set; } = 0;
     public bool PlaySound { get; set; } = true;
     public bool LaunchOnBoot { get; set; } = true;

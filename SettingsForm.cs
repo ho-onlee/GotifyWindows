@@ -5,6 +5,7 @@ public class SettingsForm : Form
     readonly TextBox _url = new() { Width = 280 };
     readonly TextBox _token = new() { Width = 280, UseSystemPasswordChar = true };
     readonly NumericUpDown _secs = new() { Minimum = 1, Maximum = 60, Width = 60 };
+    readonly NumericUpDown _recentCount = new() { Minimum = 1, Maximum = 20, Width = 60 };
     readonly NumericUpDown _prio = new() { Minimum = 0, Maximum = 10, Width = 60 };
     readonly CheckBox _sound = new() { Text = "Play sound", AutoSize = true };
     readonly CheckBox _boot = new() { Text = "Launch on Windows startup", AutoSize = true };
@@ -23,6 +24,7 @@ public class SettingsForm : Form
         _url.Text = s.ServerUrl;
         _token.Text = s.ClientToken;
         _secs.Value = Math.Clamp(s.PopupSeconds, 1, 60);
+        _recentCount.Value = Math.Clamp(s.RecentCount, 1, 20);
         _prio.Value = Math.Clamp(s.MinPriority, 0, 10);
         _sound.Checked = s.PlaySound;
         _boot.Checked = s.LaunchOnBoot;
@@ -48,6 +50,7 @@ public class SettingsForm : Form
             s.ServerUrl = _url.Text.Trim();
             s.ClientToken = _token.Text.Trim();
             s.PopupSeconds = (int)_secs.Value;
+            s.RecentCount = (int)_recentCount.Value;
             s.MinPriority = (int)_prio.Value;
             s.PlaySound = _sound.Checked;
             s.LaunchOnBoot = _boot.Checked;
@@ -68,6 +71,7 @@ public class SettingsForm : Form
         Row("Server URL (e.g. https://gotify.example.com)", _url);
         Row("Client token", _token, show);
         Row("Popup duration (seconds)", _secs);
+        Row("Recent entries to show", _recentCount);
         Row("Minimum priority", _prio);
         t.Controls.Add(_sound); t.SetColumnSpan(_sound, 3);
         t.Controls.Add(_boot); t.SetColumnSpan(_boot, 3);

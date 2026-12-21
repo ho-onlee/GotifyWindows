@@ -11,7 +11,7 @@ A small Windows tray app that connects to your [Gotify](https://gotify.net) serv
 3. Click **Test connection** to verify the server and token.
 4. Click **Save**. The window closes and the app keeps running in the tray, which may be under the hidden-icons arrow.
 
-Tray menu (right-click the icon): connection status, Settings..., Send test popup, Exit. Double-clicking the icon opens Settings.
+Tray menu (right-click the icon): connection status, Settings..., Send test popup, Exit. Clicking the icon shows recent notifications; double-clicking opens Settings. The tray icon gets a badge while there are unread notifications.
 
 ## Build
 
@@ -59,11 +59,11 @@ Files created at runtime outside the project:
 - It slides up from the bottom edge of the primary screen's working area, above the taskbar.
 - It shows the application name (small, blue), the title (bold) and the message body. The accent bar on the left is blue, or orange-red for priority 8 and above.
 - Several popups stack upward. When one closes, the rest move down to fill the gap.
-- It disappears after the configured number of seconds, or immediately when you click it, by sliding back down.
+- It disappears after the configured number of seconds, or immediately when you click or swipe it horizontally. Clicking or swiping marks it as seen; timing out does not.
 - A system sound plays if enabled.
 
 ### Settings (`SettingsForm.cs`, `Settings.cs`)
-- Fields: server URL, client token (with a Show toggle), popup duration (1-60 seconds), minimum priority (0-10), play sound, launch on startup.
+- Fields: server URL, client token (with a Show toggle), popup duration (1-60 seconds), number of recent entries to show when clicking the tray icon (1-20), minimum priority (0-10), play sound, launch on startup.
 - **Test connection** calls `GotifyClient.TestAsync` with the values currently typed in, without saving:
   1. `GET /version` checks that the server is reachable and is Gotify.
   2. `GET /current/user` with the token checks the token. A 401 or 403 means it was rejected.
